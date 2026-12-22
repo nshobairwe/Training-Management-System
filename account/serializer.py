@@ -82,3 +82,19 @@ class RegisterSerializer(serializers.ModelSerializer):
         )
 
         return user
+
+# This serializer validates that the user has submitted the required login fields.
+class LoginSerializer(serializers.Serializer):
+
+    username = serializers.CharField()
+
+    password = serializers.CharField(
+        write_only=True,
+        trim_whitespace=False
+    )
+
+class LogoutSerializer(serializers.Serializer):
+
+    refresh = serializers.CharField(
+        write_only=True
+    )

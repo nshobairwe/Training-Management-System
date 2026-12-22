@@ -41,7 +41,7 @@ INSTALLED_APPS = [
 
     # Third-party applications
     'rest_framework',
-    'rest_framework_simplejwt.token_blacklist',
+    'rest_framework_simplejwt.token_blacklist', # The token_blacklist application allows us to revoke refresh tokens during logout.
     'corsheaders',
 
     # Local applications
@@ -67,20 +67,25 @@ CORS_ALLOWED_ORIGINS = [
     'http://127.0.0.1.5173'
 ]
 
+# Authentication configuration
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES' : [
-        'rest_framework_simplejwl.authentication.JWTAuthentication' # Authenticates users through JWT tokens.
+        'rest_framework_simplejwt.authentication.JWTAuthentication' # Authenticates users through JWT tokens.
     ],
     'DEFAULT_PERMISSION_CLASSES' : [
-        'rest_framework.permission.IsAuthenticated' # Requires users to be authenticated before accessing protected APIs.
+        'rest_framework.permissions.IsAuthenticated' # Requires users to be authenticated before accessing protected APIs.
     ],
 }
 
+# from datetime import timedelta
 from datetime import timedelta
-
 SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=30), # Access protected APIs
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=1) # Obtain a new access token
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=30),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+
+    'AUTH_HEADER_TYPES': ('Bearer',), # AUTH_HEADER_TYPES specifies the authorization header format
+
+    'ROTATE_REFRESH_TOKENS': False, # refresh token rotation disabled for this practice project to make the authentication flow easier to understand.
 }
 
 
