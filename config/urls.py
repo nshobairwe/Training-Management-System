@@ -22,6 +22,6 @@ urlpatterns = [
 
     path("api/auth/", include("account.urls")),
 
-    path("api/", include("trainig.urls"))
+    path("api/", include("training.urls"))
 
 ]
