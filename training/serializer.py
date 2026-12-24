@@ -89,5 +89,9 @@ class EnrollmentCreateSerializer(serializers.Serializer):
 class EnrollmentStatusSerializer(serializers.Serializer):
 
     status = serializers.ChoiceField(
-        choices=EnrollmentStatus.choices
+        # Only APPROVED and REJECTED can be submitted to the review API
+        choices = [
+            (EnrollmentStatus.APPROVED, "Approved"),
+            (EnrollmentStatus.REJECTED, "Rejected")
+        ]
     )
